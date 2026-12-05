@@ -6,6 +6,7 @@ import static org.junit.Assert.fail;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
 
 /**
  * Una griglia di righe × colonne caselle, per qualunque tipo di valore T. Ogni
@@ -18,7 +19,7 @@ import java.util.List;
  * Non cambiate le intestazioni dei metodi (nome, parametri, tipo restituito) né
  * quella della classe.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T> {
 
     private final List<T> lista;
     private final int row;
@@ -220,5 +221,18 @@ public class Griglia<T> {
             s.append("\n");
         }
         return s.toString();
+    }
+
+    /** I valori delle caselle piene, riga per riga, da sinistra a destra (per il for). Ogni chiamata dà un iteratore
+     *  nuovo, che parte dalla prima casella piena. */
+    @Override
+    public Iterator<T> iterator() {
+        List<T> piene = new ArrayList<>();
+        for (T x : lista) {
+            if (x != null) {
+                piene.add(x);
+            }
+        }
+        return piene.iterator();
     }
 }
